@@ -1,0 +1,35 @@
+# Test configuration: H2 in-memory database, no MySQL / MongoDB / Razorpay needed.
+spring:
+  datasource:
+    url: jdbc:h2:mem:shramii;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        generate_statistics: true   # used by OrderQueryCountTest to count SQL statements
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoRepositoriesAutoConfiguration
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtMTIzNDU2Nzg=
+    expiration-ms: 3600000
+  frontend-url: http://localhost:5173
+  razorpay:
+    key-id: rzp_test_dummy
+    key-secret: test_secret
+  seed:
+    admin-email: admin@shramii.com
+    admin-password: Admin@123
+    demo-password: Demo@1234

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: shramii-backend
+  config:
+    import: optional:file:.env[.properties]   # reads backend/.env (no extra library needed)
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update        # creates/updates tables from entities (fine for an assignment)
+    open-in-view: false       # no lazy loading in controllers -> forces explicit fetching
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+      auto-index-creation: true   # creates the TTL + compound indexes on location_pings
+    web:
+      pageable:
+        max-page-size: 50         # nobody can request ?size=100000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID}
+    key-secret: ${RAZORPAY_KEY_SECRET}
+  seed:
+    admin-email: ${SEED_ADMIN_EMAIL}
+    admin-password: ${SEED_ADMIN_PASSWORD}
+    demo-password: ${SEED_DEMO_PASSWORD}
